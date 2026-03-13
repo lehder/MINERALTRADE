@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mineral Trading Pro | Dashboard Tradicional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <script src="./js/store.js" defer></script>
+    <script src="./js/utils.js" defer></script>
+    <script src="./js/api.js" defer></script>
+    <script src="./js/chart-logic.js" defer></script>
+    <script src="./js/main.js" defer></script>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>MINERAL<span>TRADE</span></h1>
+            <span class="status-badge">● MERCADO ABIERTO</span>
+        </div>
+        
+        <div class="header-controls">
+            <div class="control-group">
+                <label for="currency-select">Divisa:</label>
+                <select id="currency-select">
+                    <option value="USD">USD - Dólar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="MXN">MXN - Peso</option>
+                    <option value="GBP">GBP - Libra</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <section class="search-box">
+                <h3>Buscador Técnico</h3>
+                <input type="text" id="search-input" placeholder="Ej: Oro, Cuarzo...">
+                
+                <div class="filter-group">
+                    <label>Filtrar por Dureza (Mohs):</label>
+                    <select id="filter-mohs">
+                        <option value="all">Todos los niveles</option>
+                        <option value="low">Baja (0 - 3)</option>
+                        <option value="mid">Media (4 - 6)</option>
+                        <option value="high">Alta (7 - 10)</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="market-chart">
+                <h3>Tendencia Semanal (USD)</h3>
+                <div class="canvas-container">
+                    <canvas id="marketChart"></canvas>
+                </div>
+            </section>
+        </aside>
+
+        <section class="market-view">
+            <div class="section-title">
+                <h2>Activos Disponibles</h2>
+                <span id="update-time">Sincronizando...</span>
+            </div>
+            <div id="minerals-list" class="minerals-grid">
+                </div>
+        </section>
+
+        <aside class="portfolio-panel">
+            <h3>Tu Cartera de Inversión</h3>
+            <div id="cart-items" class="cart-items-list">
+                <p class="empty-msg">No hay activos en tu cartera.</p>
+            </div>
+
+            <div class="billing-details">
+                <div class="bill-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-val">$0.00</span>
+                </div>
+                <div class="bill-row">
+                    <span>Comisión (2%)</span>
+                    <span id="commission-val">$0.00</span>
+                </div>
+                <div class="bill-row">
+                    <span>Impuestos (15%)</span>
+                    <span id="tax-val">$0.00</span>
+                </div>
+                <hr>
+                <div class="bill-row total">
+                    <span>TOTAL</span>
+                    <span id="total-val">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="primary-btn" disabled>Confirmar Transacción</button>
+                <button id="clear-btn" class="secondary-btn">Limpiar Cartera</button>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>Datos de mercado proporcionados por ExchangeRate-API y Simulación de Metales v1.0</p>
+    </footer>
+
+</body>
+</html>    
